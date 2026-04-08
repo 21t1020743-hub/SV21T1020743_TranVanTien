@@ -1,0 +1,100 @@
+@model SV21T1020743.Models.Catalog.Product
+@{
+    ViewData["Title"] = "Chi tiết mặt hàng";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+
+            <div class="card card-primary card-outline">
+                <div class="card-header">
+                    <h3 class="card-title">@ViewData["Title"]</h3>
+                </div>
+
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="text-center mb-3">
+                                @{
+                                    var currentPhoto = string.IsNullOrEmpty(Model?.Photo) ? "nophoto.png" : Model.Photo;
+                                }
+                                <img src="~/images/products/@currentPhoto" alt="@Model.ProductName" 
+                                     class="img-fluid rounded" style="max-height: 400px; object-fit: cover;"
+                                     onerror="this.src='/images/products/nophoto.png'">
+                            </div>
+                        </div>
+
+                        <div class="col-md-8">
+                            <h3 class="mb-3">@Model.ProductName</h3>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted">Mã sản phẩm:</label>
+                                    <p class="fw-bold">#@Model.ProductID</p>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted">Trạng thái:</label>
+                                    <p>
+                                        @if (Model.IsSelling)
+                                        {
+                                            <span class="badge text-bg-success fs-6">Đang bán</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge text-bg-secondary fs-6">Ngừng bán</span>
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted">Loại hàng:</label>
+                                    <p class="fw-bold">@Model.CategoryID</p>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted">Nhà cung cấp:</label>
+                                    <p class="fw-bold">@Model.SupplierID</p>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted">Đơn vị tính:</label>
+                                    <p class="fw-bold">@Model.Unit</p>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted">Giá bán:</label>
+                                    <p class="fw-bold text-danger fs-4">@Model.Price.ToString("N0") đ</p>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Mô tả sản phẩm:</label>
+                                <p>@Model.ProductDescription</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer d-flex justify-content-end gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.ProductID" class="btn btn-info">
+                        <i class="bi bi-pencil-square"></i> Sửa thông tin
+                    </a>
+
+                    <a asp-action="Delete" asp-route-id="@Model.ProductID" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Xóa sản phẩm
+                    </a>
+
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

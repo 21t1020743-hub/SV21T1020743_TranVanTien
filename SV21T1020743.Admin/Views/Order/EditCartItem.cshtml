@@ -1,0 +1,26 @@
+﻿@model OrderDetailViewInfo
+@{
+    Layout = null;
+}
+<form id="frmUpdateCartItem" action="~/Order/UpdateCartItem" method="post">
+    <input type="hidden" asp-for="OrderID" />
+    <input type="hidden" asp-for="ProductID" />
+    <div class="modal-body">
+        <div class="mb-3">
+            <label class="form-label">Mặt hàng</label>
+            <input type="text" class="form-control" value="@Model.ProductName" readonly />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Số lượng</label>
+            <input type="number" asp-for="Quantity" class="form-control" min="1" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Đơn giá</label>
+            <input type="text" asp-for="SalePrice" class="form-control" />
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy bỏ</button>
+        <button type="button" class="btn btn-primary" onclick="updateCartItem(event, document.getElementById('frmUpdateCartItem'), @Model.OrderID)">Cập nhật</button>
+    </div>
+</form>

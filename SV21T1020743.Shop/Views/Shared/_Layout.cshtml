@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BabyShop</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        /* Hiệu ứng nền nhẹ nhàng cho BabyShop */
+        body {
+            background-color: #f8f9fa;
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png'); /* Họa tiết chìm */
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            font-size: 1.5rem;
+            color: #ff69b4 !important; /* Màu hồng Baby */
+        }
+
+        .bg-baby-pink {
+            background-color: #ff69b4 !important;
+        }
+
+        .bg-baby-blue {
+            background-color: #00bfff !important;
+        }
+
+        /* Card sản phẩm hiệu ứng bay bổng */
+        .card-product {
+            transition: transform 0.3s ease, shadow 0.3s ease;
+            border-radius: 15px !important;
+            overflow: hidden;
+        }
+
+            .card-product:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 10px 20px rgba(255, 105, 180, 0.2) !important;
+            }
+
+        .footer {
+            background-color: #fce4ec; /* Hồng nhạt */
+            color: #880e4f;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4 border-bottom">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-heart-fill text-danger"></i> BabyShop
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMain">
+                    <form class="d-flex mx-auto my-2 my-lg-0 col-lg-5" action="/Home/Index" method="get">
+                        <div class="input-group">
+                            <input class="form-control rounded-start-pill border-end-0" type="search" name="searchValue"
+                                   placeholder="Tìm đồ chơi, bỉm sữa..." value="@ViewBag.SearchValue">
+                            <button class="btn btn-outline-secondary rounded-end-pill border-start-0 bg-white" type="submit">
+                                <i class="bi bi-search text-primary"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item me-3">
+                            <a class="nav-link position-relative" asp-controller="Cart" asp-action="Index">
+                                <i class="bi bi-bag-heart fs-4 text-primary"></i>
+                                <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    @SV21T1020743.Shop.AppCodes.ShoppingCartService.GetShoppingCart().Sum(x => x.Quantity)
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle btn btn-light rounded-pill px-3 shadow-sm" href="#" id="accountMenu" data-bs-toggle="dropdown">
+                                <i class="bi bi-emoji-smile me-1"></i> Tài khoản
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow">
+                                <li><a class="dropdown-item" href="/Account/Login"><i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập</a></li>
+                                <li><a class="dropdown-item" href="/Account/Register"><i class="bi bi-pencil-square me-2"></i>Đăng ký mới</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="/Account/Profile"><i class="bi bi-person-vcard me-2"></i>Thông tin cá nhân</a></li>
+                                <li><a class="dropdown-item" href="/Account/Orders"><i class="bi bi-clock-history me-2"></i>Lịch sử mua hàng</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="/Account/Logout"><i class="bi bi-power me-2"></i>Đăng xuất</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container min-vh-100">
+        <main role="main" class="pb-5">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer mt-auto py-5 border-top">
+        <div class="container text-center">
+            <p class="mb-1 fw-bold">© 2026 - BabyShop - Thế giới của bé</p>
+            <p class="small mb-0">Hệ thống phân phối đồ dùng mẹ và bé chính hãng</p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <div id="cart-toast" class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999; display: none;">
+        <div class="toast show align-items-center text-white bg-success border-0 shadow" role="alert">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="bi bi-stars me-2"></i> Tuyệt vời! Đã thêm vào giỏ hàng.
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

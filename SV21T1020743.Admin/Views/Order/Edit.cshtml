@@ -1,0 +1,136 @@
+﻿@model Order
+@{
+    ViewBag.Title = "Cập nhật đơn hàng";
+    var customers = (List<Customer>)ViewBag.Customers ?? new List<Customer>();
+    var provinces = (List<string>)ViewBag.Provinces ?? new List<string>();
+}
+
+@section PageToolBar {
+    <button type="submit" form="formEdit" class="btn btn-primary">
+        <i class="bi bi-save"></i>
+        Lưu dữ liệu
+    </button>
+    <a href="~/Order" class="btn btn-secondary ms-1">
+        <i class="bi bi-arrow-left"></i>
+        Quay lại
+    </a>
+}
+
+<div class="row justify-content-center">
+    <div class="col-12">
+        <div class="card card-primary card-outline">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-receipt me-2"></i>
+                    @ViewBag.Title - #@Model.OrderID
+                </h5>
+            </div>
+
+            <div class="card-body">
+                <form id="formEdit" action="/Order/Save" method="post">
+                    <input type="hidden" name="OrderID" value="@Model.OrderID" />
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Mã đơn hàng</label>
+                            <input type="text" class="form-control" value="#@Model.OrderID" readonly />
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ngày lập</label>
+                            <input type="text" class="form-control" value="@Model.OrderTime.ToString("dd/MM/yyyy")" readonly />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Khách hàng <span class="text-danger">*</span></label>
+                            <select class="form-select" name="CustomerID" required>
+                                <option value="0">-- Chọn khách hàng --</option>
+                                @foreach (var customer in customers)
+                                {
+                                    if (Model.CustomerID == customer.CustomerID)
+                                    {
+                                        <option value="@customer.CustomerID" selected>@customer.CustomerName</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@customer.CustomerID">@customer.CustomerName</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tỉnh/Thành <span class="text-danger">*</span></label>
+                            <select class="form-select" name="DeliveryProvince" required>
+                                <option value="">-- Chọn tỉnh/thành --</option>
+                                @foreach (var province in provinces)
+                                {
+                                    if (Model.DeliveryProvince == province)
+                                    {
+                                        <option value="@province" selected>@province</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@province">@province</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Địa chỉ giao hàng <span class="text-danger">*</span></label>
+                        <textarea class="form-control" name="DeliveryAddress" rows="2" placeholder="Nhập địa chỉ giao hàng..." required>@Model.DeliveryAddress</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Trạng thái đơn hàng</label>
+                        <select class="form-select" name="Status">
+                            @if ((int)Model.Status == 0)
+                            {
+                                <option value="0" selected>Chờ xử lý</option>
+                            }
+                            else
+                            {
+                                <option value="0">Chờ xử lý</option>
+                            }
+
+                            @if ((int)Model.Status == 1)
+                            {
+                                <option value="1" selected>Đang giao</option>
+                            }
+                            else
+                            {
+                                <option value="1">Đang giao</option>
+                            }
+
+                            @if ((int)Model.Status == 2)
+                            {
+                                <option value="2" selected>Hoàn thành</option>
+                            }
+                            else
+                            {
+                                <option value="2">Hoàn thành</option>
+                            }
+
+                            @if ((int)Model.Status == 3)
+                            {
+                                <option value="3" selected>Đã hủy</option>
+                            }
+                            else
+                            {
+                                <option value="3">Đã hủy</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="text-danger">
+                        @Html.ValidationSummary(false)
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

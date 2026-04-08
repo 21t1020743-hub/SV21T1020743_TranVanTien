@@ -1,0 +1,74 @@
+﻿@model SV21T1020743.Models.Catalog.Product
+@{
+    ViewData["Title"] = Model.ProductName;
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+            <li class="breadcrumb-item active">@Model.ProductName</li>
+        </ol>
+    </nav>
+
+    <div class="row bg-white p-4 rounded shadow-sm border">
+        <div class="col-md-5 text-center border-end">
+            <img src="~/images/products/@(string.IsNullOrEmpty(Model.Photo) ? "noimage.jpg" : Model.Photo)"
+                 class="img-fluid rounded"
+                 style="max-height: 450px; object-fit: contain;"
+                 onerror="this.src='/images/products/no-image.jpg/Chicco-Band-mau-xanh-duong-1 (1).jpg'">
+        </div>
+
+        <div class="col-md-7 ps-md-5">
+            <h2 class="fw-bold text-dark">@Model.ProductName</h2>
+            <p class="text-muted small">Đơn vị tính: <span class="badge bg-info text-dark">@Model.Unit</span></p>
+
+            <h3 class="text-danger fw-bold my-4">@Model.Price.ToString("N0") VNĐ</h3>
+
+            <div class="my-4 p-3 bg-light rounded">
+                <h6 class="fw-bold">Mô tả sản phẩm:</h6>
+                <p class="text-secondary">@Model.ProductDescription</p>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">Số lượng mua:</label>
+                <div class="input-group" style="width: 160px;">
+                    <button class="btn btn-outline-secondary" type="button" onclick="var s = document.getElementById('qty'); if(s.value > 1) s.value--;">
+                        <i class="bi bi-dash"></i>
+                    </button>
+                    <input type="number" id="qty" class="form-control text-center fw-bold" value="1" min="1">
+                    <button class="btn btn-outline-secondary" type="button" onclick="document.getElementById('qty').value++;">
+                        <i class="bi bi-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="d-grid gap-2 d-md-block">
+                <button onclick="addToCart(@Model.ProductID)" class="btn btn-primary btn-lg px-5 me-md-2 shadow">
+                    <i class="bi bi-cart-plus-fill"></i> Thêm vào giỏ
+                </button>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">
+                    Quay lại
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function addToCart(productId) {
+            $.ajax({
+                url: '/Cart/AddToCart',
+                type: 'POST',
+                data: { id: productId, quantity: 1 },
+                success: function (response) {
+                    if (response.success) {
+                        $('#cart-count').text(response.cartCount);
+                        $('#cart-toast').fadeIn().delay(2500).fadeOut();
+                    }
+                }
+            });
+        }
+    </script>
+}

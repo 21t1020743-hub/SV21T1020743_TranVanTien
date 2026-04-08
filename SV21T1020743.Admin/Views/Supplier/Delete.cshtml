@@ -1,0 +1,81 @@
+@model SV21T1020743.Models.Partner.Supplier
+@{
+    ViewBag.Title = "Xóa nhà cung cấp";
+}
+@section PageToolBar {
+    <a href="~/Supplier" class="btn btn-secondary ms-1">
+        <i class="bi bi-arrow-left"></i> Quay lại
+    </a>
+}
+
+<div class="card card-danger">
+    <div class="card-header">
+        <h3 class="card-title">
+            <i class="bi bi-building-x"></i> Xác nhận xóa nhà cung cấp
+        </h3>
+    </div>
+
+    <div class="card-body">
+        @if (ViewBag.CanDelete)
+        {
+            <form id="formDelete" action="~/Supplier/Delete/@Model.SupplierID" method="post">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    Bạn có chắc chắn muốn xóa nhà cung cấp này không?
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-12">
+                        <dl class="row">
+                            <dt class="col-sm-3">Tên nhà cung cấp:</dt>
+                            <dd class="col-sm-9">@Model.SupplierName</dd>
+
+                            <dt class="col-sm-3">Tên giao dịch:</dt>
+                            <dd class="col-sm-9">@Model.ContactName</dd>
+
+                            <dt class="col-sm-3">Điện thoại:</dt>
+                            <dd class="col-sm-9">@Model.Phone</dd>
+
+                            <dt class="col-sm-3">Email:</dt>
+                            <dd class="col-sm-9">@Model.Phone</dd>
+
+                            <dt class="col-sm-3">Địa chỉ:</dt>
+                            <dd class="col-sm-9">@Model.Email</dd>
+                            
+                            <dt class="col-sm-3">Tỉnh thành:</dt>
+                            <dd class="col-sm-9">@Model.Address</dd>
+                        </dl>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Xác nhận xóa
+                    </button>
+                    <a href="~/Supplier" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Bỏ qua
+                    </a>
+                </div>
+            </form>
+        }
+        else
+        {
+            <div class="alert alert-danger">
+                <i class="bi bi-ban"></i>
+                Không thể xóa nhà cung cấp <strong>@Model.SupplierName</strong> vì đã có dữ liệu liên quan (sản phẩm, đơn hàng...).
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <dl class="row">
+                        <dt class="col-sm-3">Tên nhà cung cấp:</dt>
+                        <dd class="col-sm-9">@Model.SupplierName</dd>
+
+                        <dt class="col-sm-3">Tên giao dịch:</dt>
+                        <dd class="col-sm-9">@Model.ContactName</dd>
+                    </dl>
+                </div>
+            </div>
+        }
+    </div>
+</div>

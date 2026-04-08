@@ -1,0 +1,43 @@
+﻿@model OrderViewInfo
+@{
+    Layout = null;
+}
+<form method="post" action="~/Order/Delete/@Model.OrderID">
+    <div class="modal-header text-bg-danger">
+        <strong class="modal-title">
+            Xóa đơn hàng
+        </strong>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+
+    <div class="modal-body">
+        @if (ViewBag.CanDelete)
+        {
+            <div class="alert alert-danger d-flex align-items-center">
+                <i class="bi bi-info-circle me-2"></i>
+                Bạn có chắc chắn muốn xóa đơn hàng <b class="ms-1">#@Model.OrderID</b> không?
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning d-flex align-items-center">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                Đơn hàng đang ở trạng thái <b class="ms-1">@Model.Status.GetDescription()</b>, không thể xóa.
+            </div>
+        }
+    </div>
+
+    <div class="modal-footer">
+        @if (ViewBag.CanDelete)
+        {
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash"></i> Xóa
+            </button>
+        }
+        <button type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal">
+            Đóng
+        </button>
+    </div>
+</form>

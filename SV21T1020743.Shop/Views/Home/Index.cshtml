@@ -1,0 +1,107 @@
+﻿@model IEnumerable<SV21T1020743.Models.Catalog.Product>
+@{
+    ViewData["Title"] = "Trang chủ - BabyShop";
+}
+
+@* --- BANNER QUẢNG CÁO ĐẦU TRANG --- *@
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="p-5 text-center bg-baby-blue rounded-4 shadow-sm text-white" style="background: linear-gradient(45deg, #00bfff, #ff69b4);">
+            <h1 class="display-5 fw-bold">Chào mừng tới BabyShop!</h1>
+            <p class="lead">Giảm giá lên đến 50% cho các sản phẩm đồ chơi trong tháng này.</p>
+            <button class="btn btn-light rounded-pill px-4 fw-bold text-primary">Khám phá ngay</button>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    @* --- CỘT BÊN TRÁI: CHỨA BỘ LỌC --- *@
+    <div class="col-md-3">
+        <form action="/Home/Index" method="get">
+            <input type="hidden" name="searchValue" value="@ViewBag.SearchValue" />
+
+            <div class="card shadow-sm mb-4 border-0 rounded-4">
+                <div class="card-header bg-baby-pink text-white fw-bold border-0"> Danh mục </div>
+                <div class="card-body">
+                    <select name="categoryId" class="form-select border-0 bg-light rounded-3" onchange="this.form.submit()">
+                        <option value="0">--- Tất cả sản phẩm ---</option>
+                        @if (ViewBag.Categories != null)
+                        {
+                            foreach (var cat in ViewBag.Categories as List<SV21T1020743.Models.Catalog.Category>)
+                            {
+                                <!option value="@cat.CategoryID" @(ViewBag.CategoryID == cat.CategoryID ? "selected" : "")>
+                                @cat.CategoryName
+                                </!option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4 border-0 rounded-4">
+                <div class="card-header bg-baby-blue text-white fw-bold border-0"> Khoảng giá </div>
+                <div class="card-body">
+                    <input type="number" name="minPrice" class="form-control mb-2 border-0 bg-light" placeholder="Giá từ..." value="@(ViewBag.MinPrice > 0 ? ViewBag.MinPrice : "")">
+                    <input type="number" name="maxPrice" class="form-control mb-2 border-0 bg-light" placeholder="đến..." value="@(ViewBag.MaxPrice > 0 ? ViewBag.MaxPrice : "")">
+                    <button type="submit" class="btn btn-primary w-100 rounded-pill btn-sm shadow-sm">Lọc giá</button>
+
+                    @if (ViewBag.CategoryID > 0 || ViewBag.MinPrice > 0 || ViewBag.MaxPrice > 0)
+                    {
+                        <a href="/Home/Index" class="btn btn-link btn-sm w-100 mt-2 text-decoration-none text-muted small">Xóa bộ lọc</a>
+                    }
+                </div>
+            </div>
+        </form>
+    </div>
+
+    @* --- CỘT BÊN PHẢI: HIỂN THỊ SẢN PHẨM --- *@
+    <div class="col-md-9">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 card-product p-2">
+                        <div class="position-relative">
+                            <img src="~/images/products/@(string.IsNullOrEmpty(item.Photo) ? "no-image.jpg" : item.Photo)"
+                                 class="card-img-top"
+                                 style="height: 200px; object-fit: contain;"
+                                 onerror="this.src='/images/products/no-image.jpg'">
+                        </div>
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-truncate fw-bold">@item.ProductName</h6>
+                            <p class="card-text text-danger fw-bold fs-5">@item.Price.ToString("N0") đ</p>
+                        </div>
+                        <div class="card-footer bg-white border-0 d-grid gap-2">
+                            <a href="/Home/Detail/@item.ProductID" class="btn btn-outline-info btn-sm rounded-pill">Chi tiết</a>
+                            <button onclick="addToCart(@item.ProductID)" class="btn btn-baby-pink text-white btn-sm rounded-pill shadow-sm" style="background-color: #ff69b4;">
+                                <i class="bi bi-cart-plus"></i> Mua ngay
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function addToCart(productId) {
+            $.ajax({
+                url: '/Cart/AddToCart',
+                type: 'POST',
+                data: { id: productId, quantity: 1 },
+                success: function (response) {
+                    if (response.success) {
+                        $('#cart-count').text(response.cartCount);
+                        $('#cart-toast').fadeIn().delay(2500).fadeOut();
+                    }
+                },
+                error: function () {
+                    console.error("Lỗi kết nối server");
+                }
+            });
+        }
+    </script>
+}
+

@@ -1,0 +1,214 @@
+﻿@model OrderSearchInput
+@{
+    ViewBag.Title = "Lập đơn hàng";
+}
+
+<div class="row">
+    <!-- Tìm kiếm & chọn mặt hàng -->
+    <div class="col-4">
+        <div class="card card-outline card-primary h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-search"></i> Lựa chọn hàng cần bán
+                </h5>
+            </div>
+            <div class="card-body">
+                <!-- Search Form -->
+                <form id="frmSearchProduct" 
+                      action="~/Order/ProductSearch" 
+                      method="get" 
+                      class="mb-3"
+                      data-target="searchResult"
+                      onsubmit="paginationSearch(event, this, 1)">
+                    <input type="hidden" name="pageSize" value="3" />
+                    <div class="input-group">
+                        <input class="form-control" name="searchValue" placeholder="Nhập tên mặt hàng cần tìm" autofocus />
+                        <button class="btn btn-primary" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Kết quả tìm kiếm (nạp bằng AJAX) -->
+                <div id="searchResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Giỏ hàng và thông tin khách hàng -->
+    <div class="col-8">
+        <!-- Khu vực hiển thị Giỏ hàng (nạp bằng AJAX) -->
+        <div class="row">
+            <div class="col-12" id="cart"></div>
+        </div>
+
+        <!-- Thông tin khách hàng và nơi giao hàng -->
+        <div class="row mt-3">
+            <div class="col-12">
+                <div class="card card-outline card-info">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-person"></i> Thông tin khách hàng & nơi giao hàng</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="frmCreateOrder" method="post" action="~/Order/CreateOrder" onsubmit="createOrder(event, this)">
+                            <div class="row mb-3">
+                                <label class="col-md-2 col-form-label">Khách hàng</label>
+                                <div class="col-md-10">
+                                    <select class="form-select" name="customerID" asp-items="await SV21T1020743.Admin.SelectListHelper.Customers()">
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label class="col-md-2 col-form-label">Tỉnh/thành</label>
+                                <div class="col-md-10">
+                                    <select class="form-select" name="province" asp-items="await SV21T1020743.Admin.SelectListHelper.ProvincesAsync()">
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label class="col-md-2 col-form-label">Địa chỉ</label>
+                                <div class="col-md-10">
+                                    <textarea class="form-control" name="address"></textarea>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle"></i> Lập đơn hàng
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Hiển thị danh sách mặt hàng tìm kiếm
+        function doSearch(page) {
+            paginationSearch(null, document.getElementById("frmSearchProduct"), page);
+        }
+
+        // Tải lại riêng phần giỏ hàng (Không load lại cả trang)
+        function showCart() {
+            fetch("/Order/ShowCart")
+                .then(res => res.text())
+                .then(html => {
+                    const cartEl = document.getElementById("cart");
+                    if (cartEl) cartEl.innerHTML = html;
+                })
+                .catch(err => console.error("Lỗi showCart:", err));
+        }
+
+        // Thêm mặt hàng: Tự động cập nhật, không hiện thông báo nếu thành công
+                      function addCartItem(event, form) {
+            event.preventDefault();
+            event.stopPropagation(); // Ngăn lỗi nhảy sang các hàm xử lý khác
+
+            const formData = new FormData(form);
+            const url = form.action;
+
+            fetch(url, {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.code === 1) {
+                    // Nếu thành công: Tuyệt đối không alert gì cả
+                    showCart();
+                } else {
+                    // Chỉ hiện thông báo nếu có lỗi thực sự (vd: sl < 0)
+                    alert(result.message);
+                }
+            })
+            .catch(err => {
+                console.error("Lỗi hệ thống:", err);
+            });
+        }
+
+        // Xóa một mặt hàng: Xóa xong tự cập nhật danh sách
+        function deleteCartItem(productID) {
+            if (confirm("Bạn có chắc muốn xóa mặt hàng này khỏi giỏ hàng?")) {
+                fetch(`/Order/DeleteCartItem?productID=${productID}`, {
+                    method: 'POST'
+                })
+                .then(res => res.json())
+                .then(result => {
+                    if (result.code === 1) {
+                        showCart();
+                    } else {
+                        alert(result.message);
+                    }
+                });
+            }
+        }
+
+        // Xóa tất cả: Hiện hộp thoại xác nhận theo yêu cầu của bạn
+        function clearCart() {
+            if (confirm("Bạn có chắc chắn muốn xóa tất cả mặt hàng trong giỏ hàng không?")) {
+                fetch('/Order/ClearCart', {
+                    method: 'POST'
+                })
+                .then(res => res.json())
+                .then(result => {
+                    if (result.code === 1) {
+                        showCart();
+                    }
+                });
+            }
+        }
+
+        // Cập nhật/Chỉnh sửa mặt hàng
+        function updateCartItem(event, form) {
+            event.preventDefault();
+            const formData = new FormData(form);
+
+            fetch(form.action, {
+                method: form.method,
+                body: formData
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.code === 1) {
+                    // Đóng modal
+                    const modalEl = document.getElementById("dialogModal");
+                    if (modalEl) {
+                        const modal = bootstrap.Modal.getInstance(modalEl);
+                        if (modal) modal.hide();
+                    }
+                    showCart(); // Cập nhật lại danh sách ngay lập tức
+                } else {
+                    alert(result.message);
+                }
+            });
+        }
+
+        // Lập đơn hàng
+        function createOrder(event, form) {
+            event.preventDefault();
+            const formData = new FormData(form);
+
+            fetch(form.action, {
+                method: form.method,
+                body: formData
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.code > 1) {
+                    // result.code lúc này là OrderID, chuyển hướng sang chi tiết
+                    window.location.href = `/Order/Details/${result.code}`;
+                } else {
+                    alert(result.message);
+                }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            doSearch(1);
+            showCart();
+        });
+    </script>
+}

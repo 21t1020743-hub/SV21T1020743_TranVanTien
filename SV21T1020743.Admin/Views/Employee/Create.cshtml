@@ -1,0 +1,65 @@
+﻿@{
+    ViewData["Title"] = "Thêm nhân viên";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card card-success">
+                <div class="card-header">
+                    <h3 class="card-title">Thêm nhân viên</h3>
+                </div>
+
+                <div class="card-body">
+                    <form>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label>Họ</label>
+                                <input class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+                                <label>Tên</label>
+                                <input class="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <label>Email</label>
+                            <input class="form-control" />
+                        </div>
+
+                        <div class="mt-3">
+                            <label>Điện thoại</label>
+                            <input class="form-control" />
+                        </div>
+
+                        <div class="mt-3">
+                            <label>Vai trò</label>
+                            <select class="form-select">
+                                <option>Nhân viên</option>
+                                <option>Quản lý</option>
+                                <option>Admin</option>
+                            </select>
+                        </div>
+
+                        <div class="mt-3">
+                            <label>Mật khẩu</label>
+                            <input type="password" class="form-control" />
+                        </div>
+
+                        <div class="mt-4">
+                            <button class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> Lưu
+                            </button>
+                            <a href="/Employee" class="btn btn-secondary">Quay lại</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

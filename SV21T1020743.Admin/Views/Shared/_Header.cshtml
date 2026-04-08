@@ -1,0 +1,47 @@
+﻿@using LiteCommerce.Admin
+<nav class="app-header navbar navbar-expand bg-body-secondary">
+    <div class="container-fluid">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+                    <i class="bi bi-list"></i>
+                </a>
+            </li>
+            <li class="nav-item d-none d-md-block"><a href="~/" class="nav-link">Trang chủ</a></li>
+        </ul>
+        <ul class="navbar-nav ms-auto">
+            @{
+                var userData = User.GetUserData();
+                // Nếu không có ảnh trong DB, sử dụng ảnh mặc định
+                var photoName = string.IsNullOrEmpty(userData?.Photo) ? "8931111c-301a-433e-9d7b-f110b7e40191.JPG" : userData.Photo;
+            }
+
+            <li class="nav-item dropdown user-menu">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                    @* Sửa lại: Truyền photoName đã xử lý *@
+                    <img src="~/images/employees/@photoName"
+                         class="user-image rounded-circle shadow"
+                         alt="User Image"
+                         onerror="this.src='/images/employees/8931111c-301a-433e-9d7b-f110b7e40191.JPG'" />
+                    <span class="d-none d-md-inline">@userData?.DisplayName</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+                    <li class="user-header text-bg-primary">
+                        @* Sửa lại: Truyền photoName cho ảnh lớn trong menu *@
+                        <img src="~/images/employees/@photoName"
+                             class="rounded-circle shadow"
+                             alt="User Image"
+                             onerror="this.src='/images/employees/8931111c-301a-433e-9d7b-f110b7e40191.JPG'" />
+                        <p>
+                            @userData?.DisplayName
+                        </p>
+                    </li>
+                    <li class="user-footer">
+                        <a href="~/Account/ChangePassword" class="btn btn-default btn-flat">Đổi mật khẩu</a>
+                        <a href="~/Account/Logout" class="btn btn-default btn-flat float-end">Thoát</a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</nav>

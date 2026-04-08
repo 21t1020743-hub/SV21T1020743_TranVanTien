@@ -1,0 +1,147 @@
+﻿@model IEnumerable<SV21T1020743.Models.Sales.OrderDetailViewInfo>
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3><i class="bi bi-cart3"></i> Giỏ hàng của bạn</h3>
+        <a href="/Home/Index" class="btn btn-outline-secondary btn-sm">Tiếp tục mua hàng</a>
+    </div>
+
+    @if (Model.Any())
+    {
+        <form action="/Cart/Checkout" method="post" id="cartForm">
+            <div class="table-responsive bg-white rounded shadow-sm">
+                <table class="table align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th width="80px" class="text-center">
+                                <input type="checkbox" id="selectAll" class="form-check-input">
+                                <label for="selectAll" class="small d-block">Tất cả</label>
+                            </th>
+                            <th>Ảnh</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Giá</th>
+                            <th width="140px" class="text-center">Số lượng</th>
+                            <th>Tổng</th>
+                            <th class="text-end"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center">
+                                    <input type="checkbox" name="selectedProducts" value="@item.ProductID" class="form-check-input product-check">
+                                </td>
+                                <td>
+                                    <img src="~/images/products/@(string.IsNullOrEmpty(item.Photo) ? "no-image.jpg" : item.Photo)"
+                                         style="width:80px;"
+                                         onerror="this.src='/images/products/no-image.jpg'">
+                                </td>
+                                <td>
+                                    <div class="fw-bold">@item.ProductName</div>
+                                    <small class="text-muted">ĐVT: @item.Unit</small>
+                                </td>
+                                <td>@item.SalePrice.ToString("N0") đ</td>
+                                <td class="text-center">
+                                    <div class="btn-group border shadow-sm">
+                                        @* NÚT GIẢM: Gọi updateQty với -1 để dùng Ajax *@
+                                        <button type="button" onclick="updateQty(@item.ProductID, -1)" class="btn btn-sm btn-light">-</button>
+
+                                        <span class="px-3 py-1 bg-white fw-bold">@item.Quantity</span>
+
+                                        @* NÚT TĂNG: Gọi updateQty với 1 *@
+                                        <button type="button" onclick="updateQty(@item.ProductID, 1)" class="btn btn-sm btn-light">+</button>
+                                    </div>
+                                </td>
+                                <td class="fw-bold text-danger row-total">@((item.Quantity * item.SalePrice).ToString("N0")) đ</td>
+                                <td class="text-end pe-3">
+                                    <a href="/Cart/DeleteAllOfItem/@item.ProductID" class="text-danger" title="Xóa món này" onclick="return confirm('Xóa sản phẩm này?')">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card p-4 mt-3 shadow-sm border-0 bg-light">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <a href="/Cart/Clear" class="text-danger text-decoration-none" onclick="return confirm('Xóa toàn bộ giỏ hàng?')">
+                            <i class="bi bi-trash-fill"></i> Xóa sạch giỏ hàng
+                        </a>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <h4 class="mb-3">Tạm tính (<span id="selected-count">0</span> món): <span id="temp-total" class="text-danger">0</span> đ</h4>
+                        <button type="submit" id="btnCheckout" class="btn btn-success btn-lg px-5 shadow" disabled>
+                            Đặt hàng món đã chọn <i class="bi bi-arrow-right-short"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    }
+    else
+    {
+        <div class="text-center py-5 bg-white rounded shadow-sm">
+            <i class="bi bi-cart-x fs-1 text-muted"></i>
+            <p class="mt-3 fs-5 text-muted">Giỏ hàng của bạn đang trống rỗng.</p>
+            <a href="/Home/Index" class="btn btn-primary px-4">Mua sắm ngay</a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#selectAll').click(function () {
+                $('.product-check').prop('checked', this.checked);
+                calculateTempTotal();
+            });
+
+            $('.product-check').change(function () {
+                if ($('.product-check:checked').length == $('.product-check').length) {
+                    $('#selectAll').prop('checked', true);
+                } else {
+                    $('#selectAll').prop('checked', false);
+                }
+                calculateTempTotal();
+            });
+
+            function calculateTempTotal() {
+                let total = 0;
+                let count = 0;
+
+                $('.product-check:checked').each(function () {
+                    let row = $(this).closest('tr');
+                    let rowTotalText = row.find('.row-total').text();
+                    let rowTotalValue = parseInt(rowTotalText.replace(/\D/g, ''));
+                    total += rowTotalValue;
+                    count++;
+                });
+
+                $('#temp-total').text(total.toLocaleString('vi-VN'));
+                $('#selected-count').text(count);
+
+                if (count > 0) {
+                    $('#btnCheckout').prop('disabled', false);
+                } else {
+                    $('#btnCheckout').prop('disabled', true);
+                }
+            }
+        });
+
+        // Hàm cập nhật số lượng dùng chung cho cả Tăng và Giảm
+        function updateQty(productId, qty) {
+            $.post('/Cart/AddToCart', { id: productId, quantity: qty }, function (response) {
+                if (response.success) {
+                    location.reload();
+                }
+            });
+        }
+    </script>
+}

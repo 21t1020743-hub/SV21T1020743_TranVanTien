@@ -1,0 +1,113 @@
+@model SV21T1020743.Models.Catalog.ProductSearchInput
+
+@{
+    ViewBag.Title = "Quản lý Mặt hàng";
+}
+@section PageToolBar {
+    <a href="~/Product/Create" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i>
+        Bổ sung
+    </a>
+}
+<div class="card mb-3">
+    <div class="card-body">
+        <form id="formSearch"
+              method="get"
+              action="~/Product/Search"
+              data-target="searchResult"
+              onsubmit="paginationSearch(event, this, 1)">
+
+            <input type="hidden" asp-for="PageSize" />
+
+            <div class="row g-2">
+                @* Tên mặt hàng *@
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="form-label mb-1 fw-semibold">Tên mặt hàng</label>
+                    <input type="text" name="searchValue" value="@Model.SearchValue"
+                           class="form-control"
+                           placeholder="Nhập tên mặt hàng..." autofocus />
+                </div>
+
+                @* Loại hàng - SelectListHelper đã có "-- Loại hàng --" sẵn *@
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="form-label mb-1 fw-semibold">Loại hàng</label>
+                    <select name="CategoryID" class="form-select"
+                            asp-items="await SV21T1020743.Admin.SelectListHelper.Categories()">
+                    </select>
+                </div>
+
+                @* Nhà cung cấp - SelectListHelper đã có "-- Nhà cung cấp --" sẵn *@
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="form-label mb-1 fw-semibold">Nhà cung cấp</label>
+                    <select name="SupplierID" class="form-select"
+                            asp-items="await SV21T1020743.Admin.SelectListHelper.Suppliers()">
+                    </select>
+                </div>
+
+                @* Giá từ - dropdown *@
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="form-label mb-1 fw-semibold">Giá từ</label>
+                    <select name="MinPrice" class="form-select" id="selectMinPrice">
+                        <option value="0">-- Giá từ --</option>
+                        <option value="100000">100.000</option>
+                        <option value="500000">500.000</option>
+                        <option value="1000000">1.000.000</option>
+                        <option value="5000000">5.000.000</option>
+                        <option value="10000000">10.000.000</option>
+                        <option value="20000000">20.000.000</option>
+                        <option value="50000000">50.000.000</option>
+                    </select>
+                </div>
+
+                @* Đến giá - dropdown *@
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="form-label mb-1 fw-semibold">Đến giá</label>
+                    <select name="MaxPrice" class="form-select" id="selectMaxPrice">
+                        <option value="0">-- Đến giá --</option>
+                        <option value="100000">100.000</option>
+                        <option value="500000">500.000</option>
+                        <option value="1000000">1.000.000</option>
+                        <option value="5000000">5.000.000</option>
+                        <option value="10000000">10.000.000</option>
+                        <option value="20000000">20.000.000</option>
+                        <option value="50000000">50.000.000</option>
+                    </select>
+                </div>
+
+                @* Nút tìm kiếm *@
+                <div class="col-12 col-md-6 col-lg-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-info w-100 d-flex align-items-center justify-content-center gap-1">
+                        <i class="bi bi-search me-1"></i>
+                        Tìm kiếm
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="searchResult">
+    <div class="text-center text-muted py-4">
+        <i class="bi bi-hourglass-split me-2"></i>Đang tải dữ liệu...
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var form = document.getElementById("formSearch");
+            // Khôi phục giá trị dropdown từ session (model)
+            var categorySelect = form.querySelector("select[name='CategoryID']");
+            var supplierSelect = form.querySelector("select[name='SupplierID']");
+            var minPriceSelect = document.getElementById("selectMinPrice");
+            var maxPriceSelect = document.getElementById("selectMaxPrice");
+
+            if (categorySelect) categorySelect.value = "@Model.CategoryID";
+            if (supplierSelect) supplierSelect.value = "@Model.SupplierID";
+            if (minPriceSelect) minPriceSelect.value = "@Model.MinPrice";
+            if (maxPriceSelect) maxPriceSelect.value = "@Model.MaxPrice";
+
+            paginationSearch(null, form, @Model.Page);
+        });
+    </script>
+}

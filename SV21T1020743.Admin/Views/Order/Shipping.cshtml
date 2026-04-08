@@ -1,0 +1,55 @@
+﻿@model OrderViewInfo
+@{
+    Layout = null;
+    var shippers = ViewBag.Shippers as IEnumerable<Shipper>;
+}
+<form method="post" action="~/Order/Shipping/@Model.OrderID">
+    <div class="modal-header text-bg-info">
+        <strong class="modal-title">
+            Chọn người giao hàng
+        </strong>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+
+    <div class="modal-body">
+        @if (ViewBag.CanAction)
+        {
+            <div class="row">
+                <div class="col-12">
+                    <label class="form-label">Người giao hàng</label>
+                    <select class="form-select" name="shipperID" required>
+                        <option value="0">-- Chọn người giao hàng --</option>
+                        @if (shippers != null)
+                        {
+                            foreach (var item in shippers)
+                            {
+                                <option value="@item.ShipperID">@item.ShipperName</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning d-flex align-items-center mb-0">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                Đơn hàng đang ở trạng thái <b class="ms-1">@Model.Status.GetDescription()</b>, không thể chuyển giao.
+            </div>
+        }
+    </div>
+
+    <div class="modal-footer">
+        @if (ViewBag.CanAction)
+        {
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-bicycle"></i> Giao hàng
+            </button>
+        }
+        <button type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal">
+            Đóng
+        </button>
+    </div>
+</form>

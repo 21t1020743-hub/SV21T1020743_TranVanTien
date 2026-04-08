@@ -1,0 +1,58 @@
+﻿@model SV21T1020743.Shop.Controllers.Customer
+@{
+    Layout = "_Layout";
+}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0">QUẢN LÝ THÔNG TIN CÁ NHÂN</h5>
+                </div>
+                <div class="card-body p-4">
+                    @if (ViewBag.Message != null)
+                    {
+                        <div class="alert alert-success">@ViewBag.Message</div>
+                    }
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.Error</div>
+                    }
+
+                    <form method="post" action="/Account/Profile">
+                        <input type="hidden" name="Email" value="@Model.Email" />
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="fw-bold">Họ và Tên</label>
+                                <input type="text" name="Name" value="@Model.Name" class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold">Số điện thoại</label>
+                                <input type="text" name="Phone" value="@Model.Phone" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="fw-bold">Địa chỉ nhận hàng</label>
+                            <input type="text" name="Address" value="@Model.Address" class="form-control" />
+                        </div>
+
+                        <div class="bg-light p-3 rounded shadow-sm">
+                            <h6 class="text-secondary border-bottom pb-2 mb-3">THAY ĐỔI MẬT KHẨU</h6>
+                            <div class="mb-2">
+                                <label>Mật khẩu cũ</label>
+                                <input type="password" name="oldPassword" class="form-control" placeholder="Nhập mật khẩu hiện tại" />
+                            </div>
+                            <div class="mb-2">
+                                <label>Mật khẩu mới</label>
+                                <input type="password" name="newPassword" class="form-control" placeholder="Nhập mật khẩu mới muốn đổi" />
+                            </div>
+                            <small class="text-muted italic">* Để trống nếu không muốn thay đổi mật khẩu</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary px-5 mt-4">Lưu thay đổi</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

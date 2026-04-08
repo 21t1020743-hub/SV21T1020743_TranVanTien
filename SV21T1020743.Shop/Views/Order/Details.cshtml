@@ -1,0 +1,75 @@
+﻿@model List<SV21T1020743.Models.Sales.OrderDetailViewInfo>
+@using SV21T1020743.Models.Sales
+@{
+    var order = ViewBag.Order as SV21T1020743.Models.Sales.OrderViewInfo;
+    ViewData["Title"] = "Chi tiết đơn hàng #" + order.OrderID;
+
+    // Tự dịch trạng thái trực tiếp trên View để tránh lỗi definition
+    string displayStatus = order.Status switch
+    {
+        OrderStatusEnum.New => "Vừa đặt (Chờ duyệt)",
+        OrderStatusEnum.Accepted => "Đã xác nhận",
+        OrderStatusEnum.Shipping => "Đang giao hàng",
+        OrderStatusEnum.Completed => "Thành công",
+        OrderStatusEnum.Cancelled => "Đã hủy",
+        OrderStatusEnum.Rejected => "Bị từ chối",
+        _ => "Khác"
+    };
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0">Đơn hàng #@order.OrderID - @displayStatus</h5>
+        </div>
+        <div class="card-body p-4">
+            <div class="row mb-5 text-center">
+                <div class="col">
+                    <i class="bi bi-cart-check fs-2 text-success"></i>
+                    <p class="small mb-0 fw-bold">Đã đặt hàng</p>
+                    <small class="text-muted">@order.OrderTime.ToString("dd/MM/yyyy")</small>
+                </div>
+                <div class="col">
+                    <i class="bi bi-journal-check fs-2 @(order.AcceptTime.HasValue ? "text-success" : "text-muted")"></i>
+                    <p class="small mb-0 fw-bold">Xác nhận</p>
+                    <small>@(order.AcceptTime?.ToString("dd/MM/yyyy") ?? "--")</small>
+                </div>
+                <div class="col">
+                    <i class="bi bi-truck fs-2 @(order.ShippedTime.HasValue ? "text-success" : "text-muted")"></i>
+                    <p class="small mb-0 fw-bold">Đang giao</p>
+                    <small>@(order.ShippedTime?.ToString("dd/MM/yyyy") ?? "--")</small>
+                </div>
+                <div class="col">
+                    <i class="bi bi-check-circle-fill fs-2 @(order.FinishedTime.HasValue ? "text-success" : "text-muted")"></i>
+                    <p class="small mb-0 fw-bold">Hoàn tất</p>
+                    <small>@(order.FinishedTime?.ToString("dd/MM/yyyy") ?? "--")</small>
+                </div>
+            </div>
+
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th class="text-center">Số lượng</th>
+                        <th class="text-end">Giá</th>
+                        <th class="text-end">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.ProductName</td>
+                            <td class="text-center">@item.Quantity</td>
+                            <td class="text-end">@item.SalePrice.ToString("N0") đ</td>
+                            <td class="text-end fw-bold">@((item.Quantity * item.SalePrice).ToString("N0")) đ</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div class="mt-4">
+                <a href="/Account/Orders" class="btn btn-secondary">Quay lại lịch sử</a>
+            </div>
+        </div>
+    </div>
+</div>

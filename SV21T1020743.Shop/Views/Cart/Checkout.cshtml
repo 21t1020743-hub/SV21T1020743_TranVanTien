@@ -1,0 +1,75 @@
+﻿@model IEnumerable<SV21T1020743.Models.Sales.OrderDetailViewInfo>
+@{
+    ViewData["Title"] = "Xác nhận đặt hàng";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4 text-primary">XÁC NHẬN ĐƠN HÀNG</h2>
+
+    <div class="row">
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0 p-4">
+                <h4 class="mb-3 border-bottom pb-2">Thông tin người nhận</h4>
+                <form action="/Cart/InitOrder" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Họ và tên người nhận</label>
+                        <input type="text" name="customerName" class="form-control" placeholder="Nhập tên người nhận hàng" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Số điện thoại</label>
+                        <input type="tel" name="phone" class="form-control" placeholder="Nhập số điện thoại" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tỉnh/Thành giao hàng</label>
+                        <select name="province" class="form-control" required>
+                            <option value="">-- Chọn Tỉnh/Thành --</option>
+                            <option value="Thừa Thiên Huế">Thừa Thiên Huế</option>
+                            <option value="Đà Nẵng">Đà Nẵng</option>
+                            <option value="Hà Nội">Hà Nội</option>
+                            <option value="TP Hồ Chí Minh">TP Hồ Chí Minh</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Địa chỉ giao hàng</label>
+                        <textarea name="address" class="form-control" rows="3" placeholder="Số nhà, tên đường, phường/xã..." required></textarea>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-success btn-lg w-100 shadow">
+                            <i class="bi bi-bag-check-fill"></i> HOÀN TẤT ĐẶT HÀNG
+                        </button>
+                        <a href="/Cart/Index" class="btn btn-outline-secondary w-100 mt-2">Quay lại giỏ hàng</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 p-4 bg-light">
+                <h4 class="mb-3 border-bottom pb-2">Đơn hàng của bạn</h4>
+                <ul class="list-group list-group-flush mb-3">
+                    @if (Model != null)
+                    {
+                        foreach (var item in Model)
+                        {
+                            <li class="list-group-item bg-light d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="my-0">@item.ProductName</h6>
+                                    <small class="text-muted">Số lượng: @item.Quantity x @item.SalePrice.ToString("N0")</small>
+                                </div>
+                                <span class="text-muted fw-bold">@((item.Quantity * item.SalePrice).ToString("N0")) đ</span>
+                            </li>
+                        }
+                        <li class="list-group-item bg-light d-flex justify-content-between">
+                            <span class="h5 fw-bold">TỔNG CỘNG</span>
+                            <span class="h5 fw-bold text-danger">@Model.Sum(x => x.Quantity * x.SalePrice).ToString("N0") đ</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Thêm mặt hàng";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card card-success card-outline">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="bi bi-box"></i> Thêm mặt hàng
+                    </h3>
+                </div>
+
+                <div class="card-body">
+                    <form>
+
+                        <div class="mb-3">
+                            <label>Tên mặt hàng</label>
+                            <input class="form-control" placeholder="Nhập tên mặt hàng" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Loại hàng</label>
+                            <select class="form-select">
+                                <option>Laptop</option>
+                                <option>Điện thoại</option>
+                                <option>Phụ kiện</option>
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label>Đơn vị tính</label>
+                                <input class="form-control" placeholder="Cái, hộp..." />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Giá bán</label>
+                                <input class="form-control" placeholder="0" />
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <label>Mô tả</label>
+                            <textarea class="form-control"></textarea>
+                        </div>
+
+                        <div class="mt-3">
+                            <label>Ảnh sản phẩm</label>
+                            <input type="file" class="form-control" />
+                        </div>
+
+                        <div class="mt-4">
+                            <button class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> Lưu
+                            </button>
+                            <a href="/Product" class="btn btn-secondary">Quay lại</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

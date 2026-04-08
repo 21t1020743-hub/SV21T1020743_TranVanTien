@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "Bổ sung khách hàng";
+    Layout = "_Layout";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+        <div class="card card-success card-outline">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="bi bi-person-plus"></i>
+                    Bổ sung khách hàng
+                </h3>
+            </div>
+
+            <div class="card-body">
+                <form method="post" asp-action="Create">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tên khách hàng</label>
+                        <input type="text" name="CustomerName" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tên giao dịch</label>
+                        <input type="text" name="TradingName" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Điện thoại</label>
+                        <input type="text" name="Phone" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input type="email" name="Email" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Địa chỉ</label>
+                        <input type="text" name="Address" class="form-control" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Tỉnh / Thành</label>
+                        <select name="Province" class="form-select">
+                            <option value="">-- Chọn tỉnh / thành --</option>
+                            <option>Hà Nội</option>
+                            <option>TP. Hồ Chí Minh</option>
+                            <option>Đà Nẵng</option>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <button class="btn btn-success w-100">
+                                <i class="bi bi-check-circle"></i>
+                                Lưu
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <a asp-action="Index" class="btn btn-secondary w-100">
+                                Quay lại
+                            </a>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
